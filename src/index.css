@@ -1,0 +1,372 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sora Font Face Declarations */
+@font-face {
+  font-family: 'Sora';
+  src: url('./fonts/Sora-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('./fonts/Sora-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('./fonts/Sora-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('./fonts/Sora-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('./fonts/Sora-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('./fonts/Sora-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('./fonts/Sora-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Sora';
+  src: url('./fonts/Sora-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --background: 270 50% 3%;
+    --foreground: 0 0% 98%;
+    --card: 270 50% 5%;
+    --card-foreground: 0 0% 98%;
+    --popover: 270 50% 3%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 270 100% 70%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 270 30% 10%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 270 30% 15%;
+    --muted-foreground: 270 10% 70%;
+    --accent: 270 100% 70%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 270 30% 15%;
+    --input: 270 30% 15%;
+    --ring: 270 100% 70%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Sora', sans-serif;
+  }
+}
+
+.bg-grid-pattern {
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.purple-gradient {
+  background: radial-gradient(
+    circle at 52% 40%,
+    rgba(75, 0, 130, 0.7) 0%,
+    transparent 50%
+  );
+}
+
+.service-card {
+  background: linear-gradient(
+    145deg,
+    rgba(91, 30, 135, 0.4) 0%,
+    rgba(45, 0, 75, 0.3) 100%
+  );
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(149, 76, 233, 0.2);
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-item::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: hsl(var(--primary));
+  transition: width 0.3s ease;
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* Glass effect styles */
+.glass {
+  background: rgba(23, 3, 40, 0.3);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Parallax text styles */
+.parallax-text-container {
+  position: relative;
+  width: 100%;
+  padding: 1rem 0;
+}
+
+.text-content {
+  display: inline-block;
+  white-space: nowrap;
+  will-change: transform;
+}
+
+/* infinite scroll */
+
+.wrapper {
+  width: 90%;
+  max-width: 1536px;
+  margin-inline: auto;
+  position: relative;
+  height: 100px;
+  margin-top: 1rem;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 1) 20%,
+    rgba(0, 0, 0, 1) 80%,
+    rgba(0, 0, 0, 0)
+  );
+}
+
+.wrapper-reverse {
+  width: 90%;
+  max-width: 1536px;
+  margin-inline: auto;
+  position: relative;
+  height: 100px;
+  margin-top: 1rem;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to right,
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 1) 20%,
+    rgba(0, 0, 0, 1) 80%,
+    rgba(0, 0, 0, 0)
+  );
+}
+
+@keyframes scrollLeft {
+  to {
+    left: -200px;
+  }
+}
+
+@keyframes scrollRight {
+  to {
+    right: -200px;
+  }
+}
+
+.item {
+  position: absolute;
+  left: max(calc(200px * 8), 100%);
+  animation-name: scrollLeft;
+  animation-duration: 30s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.item-reverse {
+  position: absolute;
+  right: max(calc(200px * 8), 100%);
+  animation-name: scrollRight;
+  animation-duration: 30s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.item1 { animation-delay: calc(30s / 21 * (21 - 1) * -1); }
+.item2 { animation-delay: calc(30s / 21 * (21 - 2) * -1); }
+.item3 { animation-delay: calc(30s / 21 * (21 - 3) * -1); }
+.item4 { animation-delay: calc(30s / 21 * (21 - 4) * -1); }
+.item5 { animation-delay: calc(30s / 21 * (21 - 5) * -1); }
+.item6 { animation-delay: calc(30s / 21 * (21 - 6) * -1); }
+.item7 { animation-delay: calc(30s / 21 * (21 - 7) * -1); }
+.item8 { animation-delay: calc(30s / 21 * (21 - 8) * -1); }
+.item9 { animation-delay: calc(30s / 21 * (21 - 9) * -1); }
+.item10 { animation-delay: calc(30s / 21 * (21 - 10) * -1); }
+.item11 { animation-delay: calc(30s / 21 * (21 - 11) * -1); }
+.item12 { animation-delay: calc(30s / 21 * (21 - 12) * -1); }
+.item13 { animation-delay: calc(30s / 21 * (21 - 13) * -1); }
+.item14 { animation-delay: calc(30s / 21 * (21 - 14) * -1); }
+.item15 { animation-delay: calc(30s / 21 * (21 - 15) * -1); }
+.item16 { animation-delay: calc(30s / 21 * (21 - 16) * -1); }
+.item17 { animation-delay: calc(30s / 21 * (21 - 17) * -1); }
+.item18 { animation-delay: calc(30s / 21 * (21 - 18) * -1); }
+.item19 { animation-delay: calc(30s / 21 * (21 - 19) * -1); }
+.item20 { animation-delay: calc(30s / 21 * (21 - 20) * -1); }
+.item21 { animation-delay: calc(30s / 21 * (21 - 21) * -1); }
+
+.item-reverse1 { animation-delay: calc(30s / 21 * (21 - 1) * -1); }
+.item-reverse2 { animation-delay: calc(30s / 21 * (21 - 2) * -1); }
+.item-reverse3 { animation-delay: calc(30s / 21 * (21 - 3) * -1); }
+.item-reverse4 { animation-delay: calc(30s / 21 * (21 - 4) * -1); }
+.item-reverse5 { animation-delay: calc(30s / 21 * (21 - 5) * -1); }
+.item-reverse6 { animation-delay: calc(30s / 21 * (21 - 6) * -1); }
+.item-reverse7 { animation-delay: calc(30s / 21 * (21 - 7) * -1); }
+.item-reverse8 { animation-delay: calc(30s / 21 * (21 - 8) * -1); }
+.item-reverse9 { animation-delay: calc(30s / 21 * (21 - 9) * -1); }
+.item-reverse10 { animation-delay: calc(30s / 21 * (21 - 10) * -1); }
+.item-reverse11 { animation-delay: calc(30s / 21 * (21 - 11) * -1); }
+.item-reverse12 { animation-delay: calc(30s / 21 * (21 - 12) * -1); }
+.item-reverse13 { animation-delay: calc(30s / 21 * (21 - 13) * -1); }
+.item-reverse14 { animation-delay: calc(30s / 21 * (21 - 14) * -1); }
+.item-reverse15 { animation-delay: calc(30s / 21 * (21 - 15) * -1); }
+.item-reverse16 { animation-delay: calc(30s / 21 * (21 - 16) * -1); }
+.item-reverse17 { animation-delay: calc(30s / 21 * (21 - 17) * -1); }
+.item-reverse18 { animation-delay: calc(30s / 21 * (21 - 18) * -1); }
+.item-reverse19 { animation-delay: calc(30s / 21 * (21 - 19) * -1); }
+.item-reverse20 { animation-delay: calc(30s / 21 * (21 - 20) * -1); }
+.item-reverse21 { animation-delay: calc(30s / 21 * (21 - 21) * -1); }
+
+/* Animated Text */
+
+/* Problems We Solve */
+.wrapper-problems {
+  width: 90%;
+  position: relative;
+  height: 200px;
+  margin-top: 1rem;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 10%,
+    rgba(255, 255, 255),
+    rgb(255, 255, 255),
+    rgba(185, 6, 6, 0) 90%
+  );
+}
+
+@media (min-width: 768px) {
+  .wrapper-problems {
+    height: 400px;
+    width: 30%;
+  }
+}
+
+@keyframes scrollTop {
+  to {
+    top: -300px;
+  }
+}
+.item-problems {
+  position: absolute;
+  top: 3000%;
+  animation-name: scrollTop;
+  animation-duration: 60s;
+  animation-timing-function: cubic-bezier(0.39, 0.575, 0.565, 1);
+  animation-iteration-count: infinite;
+}
+
+.item-problems1 { animation-delay: calc(60s / 20 * (20 - 1) * -1); }
+.item-problems2 { animation-delay: calc(60s / 20 * (20 - 2) * -1); }
+.item-problems3 { animation-delay: calc(60s / 20 * (20 - 3) * -1); }
+.item-problems4 { animation-delay: calc(60s / 20 * (20 - 4) * -1); }
+.item-problems5 { animation-delay: calc(60s / 20 * (20 - 5) * -1); }
+.item-problems6 { animation-delay: calc(60s / 20 * (20 - 6) * -1); }
+.item-problems7 { animation-delay: calc(60s / 20 * (20 - 7) * -1); }
+.item-problems8 { animation-delay: calc(60s / 20 * (20 - 8) * -1); }
+.item-problems9 { animation-delay: calc(60s / 20 * (20 - 9) * -1); }
+.item-problems10 { animation-delay: calc(60s / 20 * (20 - 10) * -1); }
+.item-problems11 { animation-delay: calc(60s / 20 * (20 - 11) * -1); }
+.item-problems12 { animation-delay: calc(60s / 20 * (20 - 12) * -1); }
+.item-problems13 { animation-delay: calc(60s / 20 * (20 - 13) * -1); }
+.item-problems14 { animation-delay: calc(60s / 20 * (20 - 14) * -1); }
+.item-problems15 { animation-delay: calc(60s / 20 * (20 - 15) * -1); }
+.item-problems16 { animation-delay: calc(60s / 20 * (20 - 16) * -1); }
+.item-problems17 { animation-delay: calc(60s / 20 * (20 - 17) * -1); }
+.item-problems18 { animation-delay: calc(60s / 20 * (20 - 18) * -1); }
+.item-problems19 { animation-delay: calc(60s / 20 * (20 - 19) * -1); }
+.item-problems20 { animation-delay: calc(60s / 20 * (20 - 20) * -1); }
+
+.mainDiv {
+  display: flex;
+  height: 20vh;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 10vh;
+  color: rgb(211, 211, 211);
+}
+
+.bodyDiv {
+  width: 90%;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.bodyDiv p {
+  font-size: 3.5vw;
+  margin: 0px;
+  margin-right: 1.5vw;
+  font-weight: 700;
+}
+
+.bodyDiv span {
+  opacity: 0.2;
+}
+
+/* Mobile Nav */
+
+.svgCurve {
+  position: absolute;
+  top: 0;
+  left: -99px;
+  width: 100px;
+  height: 100%;
+  fill: rgb(41, 41, 41);
+  stroke: none;
+}
