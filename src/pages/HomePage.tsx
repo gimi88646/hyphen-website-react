@@ -127,7 +127,7 @@ We offer cloud-native solutions, infrastructure setup, CI/CD pipelines, and moni
         <TechsList />
         <ProblemsWeSolve />
         {/* Featured Case Studies */}
-        <section className="pt-10">
+        <section id="work" className="pt-10">
           <div className="container">
             <div className="flex flex-col md:flex-row justify-between items-end mb-12">
               <div>

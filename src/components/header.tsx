@@ -32,13 +32,16 @@ export function Header() {
         }`}
     >
       <div className="container flex items-center justify-between">
-        <div className="flex items-center gap-2 font-bold text-xl">
-          <img
-            src="/logo.svg"
-            alt="Hyphens System Logo"
-            className="h-fit w-36"
-          />
-        </div>
+        <Link to="/">
+
+          <div className="flex items-center gap-2 font-bold text-xl">
+            <img
+              src="/logo.svg"
+              alt="Hyphens System Logo"
+              className="h-fit w-36"
+            />
+          </div>
+        </Link>
         <div className="hidden md:flex items-center gap-8">
           <nav className="flex gap-8">
             <a
@@ -59,12 +62,12 @@ export function Header() {
             >
               Work
             </a>
-            <a
+            {/* <a
               href="#team"
               className="text-sm font-medium transition-colors hover:text-primary nav-item"
             >
               Insights
-            </a>
+            </a> */}
           </nav>
           <a
             href="#contact"

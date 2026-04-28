@@ -10,20 +10,20 @@ import { Footer } from "./footer";
 const navItems = [
   {
     title: "Services",
-    href: "/",
+    href: "#services",
   },
   {
     title: "About",
-    href: "/",
+    href: "#about",
   },
   {
     title: "Work",
-    href: "/",
+    href: "#work",
   },
-  {
-    title: "Insights  ",
-    href: "/",
-  },
+  // {
+  //   title: "Insights  ",
+  //   href: "/",
+  // },
 ];
 
 export default function MobileNav({
