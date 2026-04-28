@@ -43,7 +43,7 @@ export function ContactForm() {
     e.preventDefault();
 
     try {
-      setIsSubmitted(true);
+      setIsSubmitting(true);
 
       const result = await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID!,
@@ -70,6 +70,8 @@ export function ContactForm() {
           subject: "",
           message: "",
         });
+
+        setIsSubmitted(true);
 
         setTimeout(() => {
           setIsSubmitted(false);
