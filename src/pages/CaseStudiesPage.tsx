@@ -71,9 +71,11 @@ export default function CaseStudiesPage() {
             <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
               Let's discuss how we can help transform your business with innovative technology solutions.
             </p>
-            <Button size="lg" className="rounded-full px-8">
-              Get in Touch
-            </Button>
+            <Link to="/#contact">
+              <Button size="lg" className="rounded-full px-8">
+                Get in Touch
+              </Button>
+            </Link>
           </div>
         </section>
       </main>

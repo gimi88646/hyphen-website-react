@@ -1,7 +1,7 @@
 import { useState } from "react";
 import styles from "./style.module.css";
 import { motion } from "framer-motion";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { menuSlide } from "@/lib/anim";
 import { X } from "lucide-react";
 import { Curve } from "./curve";
@@ -32,8 +32,25 @@ export default function MobileNav({
   setIsActive: (isActive: boolean) => void;
 }) {
   const location = useLocation();
+  const navigate = useNavigate();
   const pathname = location.pathname;
   const [selectedIndicator, setSelectedIndicator] = useState(pathname);
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.startsWith("#") ? href.substring(1) : href.split("#")[1];
+
+    if (location.pathname === "/") {
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      navigate(`/${href.startsWith("#") ? href : "#" + targetId}`);
+    }
+    setIsActive(false);
+  };
+
 
   return (
     <motion.div
@@ -65,9 +82,9 @@ export default function MobileNav({
               <a
                 key={index}
                 href={data.href}
-                onClick={() => {
+                onClick={(e) => {
                   setSelectedIndicator(data.href);
-                  setIsActive(false);
+                  handleNavClick(e, data.href);
                 }}
                 className={selectedIndicator === data.href ? styles.active : ""}
               >

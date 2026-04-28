@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight,
@@ -13,7 +14,7 @@ import {
   Sparkles,
   TabletSmartphone,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ServiceCard } from "@/components/service-card";
 import { TestimonialCard } from "@/components/testimonial-card";
 import { ContactForm } from "@/components/contact-form";
@@ -25,6 +26,21 @@ import { CaseStudiesMap } from "@/constants";
 import { ProblemsWeSolve } from "@/components/problems-we-solve";
 
 export default function HomePage() {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.substring(1);
+      const element = document.getElementById(targetId);
+      if (element) {
+        // Delay slightly to ensure page is rendered and images are largely loaded
+        setTimeout(() => {
+          element.scrollIntoView({ behavior: "smooth" });
+        }, 100);
+      }
+    }
+  }, [hash]);
+
   return (
     <div className="flex min-h-screen flex-col">
       {/* Header */}

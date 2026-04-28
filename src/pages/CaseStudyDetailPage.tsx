@@ -1,7 +1,8 @@
 import { Link, useParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { CaseStudiesMap } from "@/constants";
+import { Header } from "@/components/header";
 
 export default function CaseStudyDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -10,6 +11,7 @@ export default function CaseStudyDetailPage() {
   if (!caseStudy) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center">
+        <Header />
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-4">Case Study Not Found</h1>
           <Link to="/case-studies" className="text-primary hover:underline">
@@ -22,6 +24,7 @@ export default function CaseStudyDetailPage() {
 
   return (
     <div className="min-h-screen bg-background">
+      <Header />
       {/* Header with gradient overlay */}
       <div className="relative h-[70vh] w-full overflow-hidden">
         <img
@@ -191,9 +194,11 @@ export default function CaseStudyDetailPage() {
             Let's discuss how we can help transform your business with
             innovative technology solutions.
           </p>
-          <Button size="lg" className="rounded-full px-8">
-            Get in Touch
-          </Button>
+          <Link to="/#contact">
+            <Button size="lg" className="rounded-full px-8">
+              Get in Touch
+            </Button>
+          </Link>
         </div>
       </section>
     </div>

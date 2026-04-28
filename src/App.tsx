@@ -3,10 +3,12 @@ import { Helmet } from "react-helmet-async";
 import HomePage from "./pages/HomePage";
 import CaseStudiesPage from "./pages/CaseStudiesPage";
 import CaseStudyDetailPage from "./pages/CaseStudyDetailPage";
+import ScrollToTop from "./components/scroll-to-top";
 
 function App() {
   return (
     <>
+      <ScrollToTop />
       <Helmet>
         <title>Hyphen Systems</title>
         <meta

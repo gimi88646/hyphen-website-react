@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu } from "lucide-react";
 import { AnimatePresence } from "framer-motion";
 import MobileNav from "./mobile-nav/mobile-nav";
@@ -7,6 +7,23 @@ import MobileNav from "./mobile-nav/mobile-nav";
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [isActive, setIsActive] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    const targetId = href.startsWith("#") ? href.substring(1) : href.split("#")[1];
+
+    if (location.pathname === "/") {
+      const element = document.getElementById(targetId);
+      if (element) {
+        element.scrollIntoView({ behavior: "smooth" });
+      }
+    } else {
+      navigate(`/${href.startsWith("#") ? href : "#" + targetId}`);
+    }
+  };
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,24 +63,28 @@ export function Header() {
           <nav className="flex gap-8">
             <a
               href="#services"
+              onClick={(e) => handleNavClick(e, "#services")}
               className="text-sm font-medium transition-colors hover:text-primary nav-item"
             >
               Services
             </a>
             <a
               href="#about"
+              onClick={(e) => handleNavClick(e, "#about")}
               className="text-sm font-medium transition-colors hover:text-primary nav-item"
             >
               About
             </a>
             <a
               href="#work"
+              onClick={(e) => handleNavClick(e, "#work")}
               className="text-sm font-medium transition-colors hover:text-primary nav-item"
             >
               Work
             </a>
             {/* <a
               href="#team"
+              onClick={(e) => handleNavClick(e, "#team")}
               className="text-sm font-medium transition-colors hover:text-primary nav-item"
             >
               Insights
@@ -71,6 +92,7 @@ export function Header() {
           </nav>
           <a
             href="#contact"
+            onClick={(e) => handleNavClick(e, "#contact")}
             className="rounded-full bg-white text-background hover:bg-white/90 h-10 px-4 py-2"
           >
             Free Consultation Call
