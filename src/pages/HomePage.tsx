@@ -292,7 +292,7 @@ We offer cloud-native solutions, infrastructure setup, CI/CD pipelines, and moni
                     <div>
                       <h3 className="font-medium">Email Us</h3>
                       <p className="text-muted-foreground">
-                        hyphensystems@gmail.com
+                        info@hyphen-systems.com
                       </p>
                     </div>
                   </div>
